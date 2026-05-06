@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <meta name="description" content="Сеть кафе «Абориген» — эко-ковчег в Крыму. 6 уникальных локаций: лес, море, горы, степь, река, городской сад. Живая еда, традиции, устойчивое развитие.">
+    <title>Абориген | сеть эко-кафе Крыма</title>
+    <!-- Шрифты -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #fef7e8;
+            font-family: 'Inter', sans-serif;
+            color: #2c2418;
+            line-height: 1.4;
+            scroll-behavior: smooth;
+        }
+
+        /* атмосферный градиентный фон */
+        .bg-ambient {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 10% 20%, rgba(255,235,205,0.4) 0%, rgba(230,210,170,0.2) 100%);
+            pointer-events: none;
+            z-index: -2;
+        }
+
+        /* легкий органический паттерн (принт) */
+        .leaf-pattern {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" opacity="0.08"><path fill="none" stroke="%238b6b42" stroke-width="1.2" d="M70,40 Q90,15 110,35 Q125,52 108,70 Q88,90 68,80 Q48,68 55,48 Q60,35 70,40Z M140,130 Q155,110 168,128 Q178,142 162,156 Q144,170 132,156 Q118,142 128,128 Q133,124 140,130Z M30,150 Q48,138 62,155 Q74,168 62,180 Q48,192 35,178 Q24,164 30,150Z M165,55 Q178,45 186,60 Q192,74 178,82 Q165,88 158,76 Q150,63 165,55Z"/><path d="M118,98 L125,92 L130,100 L122,106 Z" fill="%238b6b42"/></svg>');
+            background-repeat: repeat;
+            background-size: 60px 60px;
+            pointer-events: none;
+            z-index: -1;
+            opacity: 0.3;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 1.5rem 1.5rem 3rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* шапка */
+        .hero {
+            text-align: center;
+            margin: 1.5rem 0 2rem;
+            padding: 2rem 1rem;
+            border-radius: 4rem;
+            background: rgba(250, 245, 235, 0.7);
+            backdrop-filter: blur(3px);
+        }
+
+        .hero h1 {
+            font-size: clamp(2.2rem, 7vw, 4.5rem);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, #3e2a1f, #9b7b4c);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero-tagline {
+            font-size: 1.1rem;
+            color: #6a4e2e;
+            border-top: 1px solid #e2cfb1;
+            border-bottom: 1px solid #e2cfb1;
+            display: inline-block;
+            padding: 0.4rem 1.5rem;
+            font-weight: 400;
+        }
+
+        .vision-text {
+            max-width: 720px;
+            margin: 1.5rem auto 0;
+            font-size: 1rem;
+            line-height: 1.5;
+            color: #4b3a28;
+            background: rgba(255,252,240,0.8);
+            padding: 1rem 1.5rem;
+            border-radius: 60px;
+        }
+
+        /* сетка карточек 6 кафе */
+        .cafe-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0 3rem;
+        }
+
+        .cafe-card {
+            background: #fffcf5;
+            border-radius: 2rem;
+            overflow: hidden;
+            box-shadow: 0 15px 30px -12px rgba(0, 0, 0, 0.1);
+            transition: transform 0.25s ease, box-shadow 0.3s;
+            border: 1px solid #f3e7d5;
+        }
+
+        .cafe-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 25px 35px -16px rgba(60, 40, 20, 0.2);
+            border-color: #dbbc8c;
+        }
+
+        .card-img {
+            height: 210px;
+            background-size: cover;
+            background-position: center 30%;
+            position: relative;
+            display: flex;
+            align-items: flex-end;
+            justify-content: flex-start;
+        }
+        /* эко-градиенты, создающие настроение каждой локации */
+        .img-forest { background: linear-gradient(125deg, #2b5e3b, #8ebf6e, #c7e0a3); }
+        .img-coast { background: linear-gradient(145deg, #1e5f6e, #6db3b0, #d9c68c); }
+        .img-mountain { background: linear-gradient(110deg, #5b4b3a, #ab8e64, #e1c394); }
+        .img-river { background: linear-gradient(98deg, #437c5e, #92ba7c, #f3deba); }
+        .img-plateau { background: linear-gradient(150deg, #836f46, #b69e6b, #eeddbb); }
+        .img-garden { background: linear-gradient(75deg, #55853a, #b3c968, #fdebb3); }
+
+        .badge-location {
+            background: rgba(44, 36, 24, 0.75);
+            backdrop-filter: blur(8px);
+            padding: 0.3rem 1rem;
+            margin: 0 0 1rem 1rem;
+            border-radius: 40px;
+            color: #fff2e0;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        .card-content {
+            padding: 1.5rem;
+        }
+
+        .cafe-name {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 0.3rem;
+            color: #3c2a1b;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .cafe-spec {
+            color: #a08154;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.75rem;
+            font-weight: 600;
+        }
+
+        .cafe-desc {
+            color: #4f3e2c;
+            font-size: 0.9rem;
+            line-height: 1.45;
+            margin-bottom: 1rem;
+        }
+
+        .eco-feature {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            margin-top: 0.5rem;
+        }
+
+        .eco-tag {
+            background: #efe2cf;
+            padding: 0.2rem 0.8rem;
+            border-radius: 30px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: #5f432a;
+        }
+
+        /* философия */
+        .philosophy {
+            background: #f3ebdd;
+            border-radius: 2rem;
+            padding: 2rem;
+            margin: 2rem 0;
+            border: 1px solid #e7d6bf;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: 1.2rem;
+            color: #4b3621;
+        }
+
+        .principles {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.2rem;
+        }
+
+        .principle {
+            background: #ffffffcc;
+            backdrop-filter: blur(2px);
+            border-radius: 2rem;
+            padding: 0.8rem 1.5rem;
+            flex: 1 1 180px;
+            text-align: center;
+            font-weight: 500;
+            border: 1px solid #ecdfcc;
+        }
+
+        .principle span {
+            font-size: 1.8rem;
+            display: block;
+            margin-bottom: 0.4rem;
+        }
+
+        /* Крымский ковчег (эко-ферма) — центральный блок */
+        .kovcheg {
+            background: #e9ddcd;
+            border-radius: 2rem;
+            padding: 1.8rem;
+            text-align: center;
+            margin: 1rem 0 1.8rem;
+        }
+
+        .kovcheg h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin: 0.5rem 0;
+        }
+
+        .btn-aborigine {
+            background: none;
+            border: 1.5px solid #7c5f3e;
+            padding: 0.6rem 1.8rem;
+            border-radius: 60px;
+            font-weight: 600;
+            color: #5c432a;
+            transition: 0.2s;
+            cursor: default;
+            display: inline-block;
+            margin-top: 0.8rem;
+            font-size: 0.85rem;
+        }
+
+        footer {
+            margin-top: 2.5rem;
+            text-align: center;
+            font-size: 0.75rem;
+            color: #9b8468;
+            border-top: 1px solid #e2cfb5;
+            padding-top: 1.8rem;
+        }
+
+        @media (max-width: 700px) {
+            .container {
+                padding: 1rem;
+            }
+            .cafe-name {
+                font-size: 1.4rem;
+            }
+            .hero {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="bg-ambient"></div>
+<div class="leaf-pattern"></div>
+
+<div class="container">
+    <div class="hero">
+        <h1>🌿 Абориген 🌾</h1>
+        <div class="hero-tagline">сеть эко-кафе · крымский ковчег вкуса</div>
+        <div class="vision-text">
+            «Абориген» — живая экосистема, где каждое заведение становится продолжением земли. 
+            Уважение к локальным традициям, чистая еда, восстановление связей с природой. 
+            Шесть уникальных пространств от леса до побережья, объединённых философией устойчивого развития.
+        </div>
+    </div>
+
+    <!-- 6 карточек кафе (реалистичные концепции) -->
+    <div class="cafe-grid">
+        <!-- 1. Кострище (лес) -->
+        <div class="cafe-card">
+            <div class="card-img img-forest">
+                <div class="badge-location">🌲 крымский лес · предгорье</div>
+            </div>
+            <div class="card-content">
+                <div class="cafe-name">«Кострище»</div>
+                <div class="cafe-spec">🔥 гастро-убежище у костра</div>
+                <div class="cafe-desc">
+                    Открытая веранда среди сосен и можжевельника. Готовят на дровах, в печи томят овощи и мясо местных фермеров. 
+                    Аутентичные рецепты и тепло живого огня.
+                </div>
+                <div class="eco-feature">
+                    <span class="eco-tag">♻️ ноль отходов</span>
+                    <span class="eco-tag">🔥 живой огонь</span>
+                    <span class="eco-tag">🍄 сезонное меню</span>
+                </div>
+            </div>
+        </div>
+        <!-- 2. Абориген Блюз (море) -->
+        <div class="cafe-card">
+            <div class="card-img img-coast">
+                <div class="badge-location">🌊 южный берег · тихая бухта</div>
+            </div>
+            <div class="card-content">
+                <div class="cafe-name">«Абориген Блюз»</div>
+                <div class="cafe-spec">🐟 рыбный дом & бар из диких трав</div>
+                <div class="cafe-desc">
+                    Шале из плавника прямо у воды. Свой огород, мидии от местных дайверов, коктейли на основе чабреца, душицы и лаванды.
+                </div>
+                <div class="eco-feature">
+                    <span class="eco-tag">🐟 устойчивый улов</span>
+                    <span class="eco-tag">🥬 пермакультура</span>
+                    <span class="eco-tag">🌞 солнечные батареи</span>
+                </div>
+            </div>
+        </div>
+        <!-- 3. Ковчег вкусов (горное плато / эко-ферма) -->
+        <div class="cafe-card">
+            <div class="card-img img-mountain">
+                <div class="badge-location">⛰️ горное плато Чатыр-Даг</div>
+            </div>
+            <div class="card-content">
+                <div class="cafe-name">«Ковчег вкусов»</div>
+                <div class="cafe-spec">🏺 organic ферма + кафе-оранжерея</div>
+                <div class="cafe-desc">
+                    Парник в форме древней ладьи, редкие томаты, пряные травы. Гости участвуют в сборе урожая и мастер-классах сыроварения.
+                </div>
+                <div class="eco-feature">
+                    <span class="eco-tag">🏺 сыры из козьего молока</span>
+                    <span class="eco-tag">🌻 агротуризм</span>
+                    <span class="eco-tag">💧 капельный полив</span>
+                </div>
+            </div>
+        </div>
+        <!-- 4. Дикий мёд (речная долина) -->
+        <div class="cafe-card">
+            <div class="card-img img-river">
+                <div class="badge-location">🏞️ река Бельбек · сады</div>
+            </div>
+            <div class="card-content">
+                <div class="cafe-name">«Дикий мёд»</div>
+                <div class="cafe-spec">🍯 медовуха и пироги по-аборигенски</div>
+                <div class="cafe-desc">
+                    Кафе при пасеке и старом саду. Десерты из полбы, кизила, инжира. Варенье из сосновых шишек, уютные завтраки на траве.
+                </div>
+                <div class="eco-feature">
+                    <span class="eco-tag">🐝 защита пчёл</span>
+                    <span class="eco-tag">🍎 старые сорта яблок</span>
+                    <span class="eco-tag">📖 библиотека ремёсел</span>
+                </div>
+            </div>
+        </div>
+        <!-- 5. Ток (степь, ветряк) -->
+        <div class="cafe-card">
+            <div class="card-img img-plateau">
+                <div class="badge-location">🌾 степной Крым · ковыльные поля</div>
+            </div>
+            <div class="card-content">
+                <div class="cafe-name">«Ток»</div>
+                <div class="cafe-spec">🌬️ цельнозерновая пекарня</div>
+                <div class="cafe-desc">
+                    Круглый курень с ветряной мельницей. Хлеб на закваске, злаки, чечевица. Сообщество местных зерноводов.
+                </div>
+                <div class="eco-feature">
+                    <span class="eco-tag">🌬️ ветряк</span>
+                    <span class="eco-tag">🌾 собственный помол</span>
+                    <span class="eco-tag">🥣 веган-опции</span>
+                </div>
+            </div>
+        </div>
+        <!-- 6. Коренья (городской эко-двор) -->
+        <div class="cafe-card">
+            <div class="card-img img-garden">
+                <div class="badge-location">🌿 Симферополь · зелёный квартал</div>
+            </div>
+            <div class="card-content">
+                <div class="cafe-name">«Коренья»</div>
+                <div class="cafe-spec">🌱 городской оазис & zero waste</div>
+                <div class="cafe-desc">
+                    Двор-сад, кофе на растительном молоке, веганские бургеры. Магазин локальных продуктов от крымских огородников.
+                </div>
+                <div class="eco-feature">
+                    <span class="eco-tag">♻️ многоразовая тара</span>
+                    <span class="eco-tag">🍅 вертикальные грядки</span>
+                    <span class="eco-tag">📦 фудшеринг</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Блок философия сети -->
+    <div class="philosophy">
+        <div class="section-title">🌱 философия «Абориген»</div>
+        <div class="principles">
+            <div class="principle"><span>🏡</span>Каждое кафе — дом сообщества</div>
+            <div class="principle"><span>🔄</span>Замкнутый цикл</div>
+            <div class="principle"><span>🧑‍🌾</span>Локальные хозяйства</div>
+            <div class="principle"><span>📜</span>Возрождение традиций</div>
+        </div>
+        <p style="text-align: center; margin-top: 1.8rem; font-style: italic; color: #6b543a; max-width: 800px; margin-left: auto; margin-right: auto;">
+            «Абориген» не разрастается бетоном — он прорастает, как живая сеть мицелия. Гармония гостя, земли и еды.
+        </p>
+    </div>
+
+    <!-- Крымский ковчег + эко-ферма (акцент на эко-ковчег без контактов) -->
+    <div class="kovcheg">
+        <div style="font-size: 2.2rem;">🌍⚓🌾</div>
+        <h3>«Крымский ковчег» — эко-ферма нового поколения</h3>
+        <p style="max-width: 740px; margin: 0.8rem auto; color: #4f3924;">
+            Каждое кафе «Абориген» — это мини-ковчег, сохраняющий биоразнообразие. От горных сыров до прибрежных мидий.<br>
+            Солнечные панели, регенеративное земледелие, возрождённые сорта пшеницы, собственная органика. 
+            Мы строим будущее через заботу о корнях.
+        </p>
+        <div class="btn-aborigine">🍃 стать частью сообщества аборигенов 🍃</div>
+        <div style="margin-top: 1rem; font-size: 0.7rem; color:#8a6e4e;">*концепция основана на регенеративном подходе, традициях народов Крыма и современном эко-дизайне</div>
+    </div>
+
+    <footer>
+        🌿 природный принт «Абориген» — единство с землёй, огонь очага, вкус подлинной жизни.<br>
+        каждая точка сети уникальна, но объединена философией «вернуться к корням, оставаясь в настоящем»<br>
+        © 2025 сеть эко-кафе «Абориген» · крымский ковчег
+    </footer>
+</div>
+</body>
+</html>
